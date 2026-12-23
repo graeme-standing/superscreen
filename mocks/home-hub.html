@@ -69,7 +69,7 @@ header h1 small{font:600 15px var(--sans);color:var(--mute);margin-left:10px}
 .box{width:24px;height:24px;border:2px solid var(--mute);border-radius:7px;flex:none;display:grid;place-items:center;font-size:15px;font-weight:900}
 .done .box{background:#17855C;border-color:#17855C;color:#fff}
 .mute{color:var(--mute);font-size:14px}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-content:start}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px;align-content:start}
 .person h3{display:flex;align-items:center;gap:8px;font-size:21px;margin-bottom:6px}
 .ev{border-left:5px solid var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border-radius:8px;padding:5px 9px;margin-bottom:6px;font-weight:600}
 .ev small{display:block;font-weight:500;color:var(--mute)}
@@ -125,17 +125,17 @@ function plus(n){return new Date(NOW.getFullYear(),NOW.getMonth(),NOW.getDate()+
 function nice(s){var p=s.split('-');return MON[p[1]-1].slice(0,3)+' '+(+p[2])+', '+p[0]}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
 
-var PEOPLE=[{id:'a',name:'Alex',c:'#2D5BFF',on:'#fff'},{id:'s',name:'Sam',c:'#C9006E',on:'#fff'},{id:'m',name:'Maya',c:'#FFB000',on:'#111'},{id:'t',name:'Theo',c:'#12805A',on:'#fff'}];
+var PEOPLE=[{id:'a',name:'Alex',c:'#2D5BFF',on:'#fff'},{id:'s',name:'Sam',c:'#C9006E',on:'#fff'},{id:'m',name:'Maya',c:'#FFB000',on:'#111'},{id:'t',name:'Theo',c:'#12805A',on:'#fff'},{id:'i',name:'Ivy',c:'#7A4DE0',on:'#fff'}];
 var TILES={family:['Today','👨‍👩‍👧‍👦','#7A4DE0'],calendar:['Calendar','📅','#3B6CF6'],chores:['Chores','🧹','#12805A'],todo:['To do','✅','#C9006E'],grocery:['Grocery','🛒','#E07A00'],meals:['Meals','🍲','#C8412D'],board:['Whiteboard','✏️','#0E7C91']};
 var LAYOUTS={
   a:[['family',12,2],['calendar',4,3],['chores',4,3],['grocery',4,3],['meals',4,3],['todo',4,3],['board',4,3]],
   b:[['meals',4,4],['grocery',4,4],['calendar',4,4],['chores',4,4],['todo',4,4],['board',4,4]],
   c:[['family',12,3],['chores',3,5],['todo',3,5],['calendar',6,5]]
 };
-var S={design:'a',theme:'auto',view:'home',edit:false,recipe:'r1',editing:false,pen:'#2D5BFF',layouts:JSON.parse(JSON.stringify(LAYOUTS)),photos:{},strokes:[],
- events:[[0,'8:15 AM','School drop-off','a'],[0,'12 PM','Lunch with Jo','s'],[0,'4 PM','Swim lesson','m'],[0,'5:30 PM','Piano','t'],[1,'10 AM','Cookie baking','m'],[1,'6 PM','Dinner at Grandma’s','a'],[2,'All day','Holiday','s'],[5,'9 AM','Dentist','t'],[8,'7 PM','Game night','a'],[-4,'3 PM','Recital','t']]
+var S={names:{},design:'a',theme:'auto',view:'home',edit:false,recipe:'r1',editing:false,pen:'#2D5BFF',layouts:JSON.parse(JSON.stringify(LAYOUTS)),photos:{},strokes:[],
+ events:[[0,'8:15 AM','School drop-off','a'],[0,'12 PM','Lunch with Jo','s'],[0,'4 PM','Swim lesson','m'],[0,'5:30 PM','Piano','t'],[0,'3 PM','Library story time','i'],[1,'10 AM','Cookie baking','m'],[1,'6 PM','Dinner at Grandma’s','a'],[2,'All day','Holiday','s'],[5,'9 AM','Dentist','t'],[8,'7 PM','Game night','a'],[-4,'3 PM','Recital','t']]
    .map(function(e){return{d:iso(plus(e[0])),time:e[1],title:e[2],who:e[3]}}),
- chores:[['Make bed','m',1],['Feed the dog','m',0],['Set the table','t',0],['Water plants','t',0],['Take out trash','a',0],['Laundry','s',0],['Dishes','a',0]].map(function(c){return{t:c[0],who:c[1],done:!!c[2]}}),
+ chores:[['Make bed','m',1],['Feed the dog','m',0],['Set the table','t',0],['Water plants','t',0],['Take out trash','a',0],['Laundry','s',0],['Dishes','a',0],['Put toys away','i',0]].map(function(c){return{t:c[0],who:c[1],done:!!c[2]}}),
  todo:[{t:'Return library books',who:'s',done:false},{t:'Book flights',who:'a',done:false},{t:'Sign permission slip',who:'s',done:false},{t:'Schedule oil change',who:'a',done:true}],
  grocery:[['Milk','Dairy'],['Eggs','Dairy'],['Spinach','Produce'],['Lemons','Produce'],['Chickpeas','Pantry'],['Bread','Bakery']].map(function(g){return{t:g[0],aisle:g[1],done:false}}),
  recipes:{
@@ -143,28 +143,28 @@ var S={design:'a',theme:'auto',view:'home',edit:false,recipe:'r1',editing:false,
   r2:{name:'Sheet-pan chicken tacos',source:'Family recipe',url:'',ing:['2 lb chicken thighs','1 tbsp chili powder','8 tortillas','1 lime'],steps:['Toss chicken with chili powder.','Roast at 425°F for 25 minutes.','Chop and serve in warm tortillas.'],versions:[],cooked:[{d:iso(plus(-7)),v:0}]},
   r3:{name:'Pesto pasta with peas',source:'Family recipe',url:'',ing:['1 lb pasta','1 cup pesto','2 cups peas'],steps:['Boil the pasta, adding peas for the last 2 minutes.','Drain and toss with pesto.'],versions:[],cooked:[]}},
  plan:['r1','r2','r3','r1','','r2','r3']};
-try{var saved=JSON.parse(localStorage.getItem('hubmock2'));if(saved){saved.view='home';saved.edit=false;saved.editing=false;for(var k in saved)S[k]=saved[k]}}catch(e){}
-function save(){try{localStorage.setItem('hubmock2',JSON.stringify(S))}catch(e){}}
+try{var saved=JSON.parse(localStorage.getItem('hubmock3'));if(saved){saved.view='home';saved.edit=false;saved.editing=false;for(var k in saved)S[k]=saved[k]}}catch(e){}
+function save(){try{localStorage.setItem('hubmock3',JSON.stringify(S))}catch(e){}}
 
 function who(id){return PEOPLE.filter(function(p){return p.id===id})[0]}
 function col(p){return '--c:'+p.c+';--on:'+p.on}
 function av(id,big){var p=who(id),cls='av'+(big?' big':'');
-  return S.photos[id]?'<img class="'+cls+'" alt="'+p.name+'" src="'+S.photos[id]+'">':'<span class="'+cls+'" style="'+col(p)+'" title="'+p.name+'">'+p.name[0]+'</span>'}
+  return S.photos[id]?'<img class="'+cls+'" alt="'+esc(p.name)+'" src="'+S.photos[id]+'">':'<span class="'+cls+'" style="'+col(p)+'" title="'+esc(p.name)+'">'+esc(p.name[0].toUpperCase())+'</span>'}
 function item(x,i,list,extra){return '<button class="row'+(x.done?' done':'')+'" data-act="tick" data-list="'+list+'" data-i="'+i+'" aria-pressed="'+x.done+'"><span class="box">'+(x.done?'✓':'')+'</span><span class="t">'+esc(x.t)+'</span>'+(extra||'')+'</button>'}
-function options(){return PEOPLE.map(function(p){return '<option value="'+p.id+'">'+p.name+'</option>'}).join('')}
+function options(){return PEOPLE.map(function(p){return '<option value="'+p.id+'">'+esc(p.name)+'</option>'}).join('')}
 function addForm(list,label,withWho){return '<form class="add" data-list="'+list+'"><input id="add-'+list+'" aria-label="'+label+'" placeholder="'+label+'" required>'+(withWho?'<select id="who-'+list+'" aria-label="Who">'+options()+'</select>':'')+'<button class="btn go">Add</button></form>'}
 function version(r,v){return v?r.versions[v-1]:r}
 
 var RENDER={
  family:function(){return '<div class="cols">'+PEOPLE.map(function(p){
    var ev=S.events.filter(function(e){return e.who===p.id&&e.d===iso(NOW)}), left=S.chores.filter(function(c){return c.who===p.id&&!c.done}).length;
-   return '<div class="person" style="'+col(p)+'"><h3>'+av(p.id)+p.name+'</h3>'+(ev.map(function(e){return '<div class="ev"><small>'+e.time+'</small>'+esc(e.title)+'</div>'}).join('')||'<p class="mute">Nothing scheduled</p>')+'<p class="mute">'+left+' chore'+(left===1?'':'s')+' left</p></div>'}).join('')+'</div>'},
+   return '<div class="person" style="'+col(p)+'"><h3>'+av(p.id)+esc(p.name)+'</h3>'+(ev.map(function(e){return '<div class="ev"><small>'+e.time+'</small>'+esc(e.title)+'</div>'}).join('')||'<p class="mute">Nothing scheduled</p>')+'<p class="mute">'+left+' chore'+(left===1?'':'s')+' left</p></div>'}).join('')+'</div>'},
  calendar:function(full){var y=NOW.getFullYear(),m=NOW.getMonth(),first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();
    var h='<div class="month">'+DOW.map(function(d){return '<b class="mute">'+d+'</b>'}).join('');
    for(var i=0;i<first;i++)h+='<span></span>';
    for(var d=1;d<=n;d++){var key=iso(new Date(y,m,d));h+='<div class="day'+(key===iso(NOW)?' today':'')+'"><b>'+d+'</b>'+S.events.filter(function(e){return e.d===key}).map(function(e){return '<div class="chip" style="'+col(who(e.who))+'">'+esc(e.title)+'</div>'}).join('')+'</div>'}
    return h+'</div>'+(full?'<form class="add" data-list="events"><input id="add-events" placeholder="New event" aria-label="New event" required><input id="date-events" type="date" aria-label="Date" value="'+iso(NOW)+'" required><select id="who-events" aria-label="Who">'+options()+'</select><button class="btn go">Add</button></form>':'')},
- chores:function(full){return '<div class="cols">'+PEOPLE.map(function(p){return '<div><h3 style="display:flex;gap:8px;align-items:center">'+av(p.id)+p.name+'</h3>'+S.chores.map(function(c,i){return c.who===p.id?item(c,i,'chores'):''}).join('')+'</div>'}).join('')+'</div>'+(full?addForm('chores','New chore',true):'')},
+ chores:function(full){return '<div class="cols">'+PEOPLE.map(function(p){return '<div><h3 style="display:flex;gap:8px;align-items:center">'+av(p.id)+esc(p.name)+'</h3>'+S.chores.map(function(c,i){return c.who===p.id?item(c,i,'chores'):''}).join('')+'</div>'}).join('')+'</div>'+(full?addForm('chores','New chore',true):'')},
  todo:function(){return S.todo.map(function(x,i){return item(x,i,'todo',av(x.who))}).join('')+addForm('todo','New to-do',true)},
  grocery:function(){return ['Produce','Dairy','Bakery','Pantry','Other'].map(function(a){var rows=S.grocery.map(function(g,i){return g.aisle===a?item(g,i,'grocery'):''}).join('');return rows?'<p class="mute" style="margin-top:8px"><b>'+a+'</b></p>'+rows:''}).join('')+addForm('grocery','Add an item')},
  meals:function(full){var list='';for(var i=0;i<7;i++){var id=S.plan[i],d=plus(i);
@@ -183,10 +183,11 @@ var $=function(id){return document.getElementById(id)};
 function dark(){var h=new Date().getHours();return S.theme==='dark'||(S.theme==='auto'&&(h>=18||h<7))}
 function theme(){var r=document.documentElement;r.setAttribute('data-design',S.design);r.setAttribute('data-mode',dark()?'dark':'light')}
 function seg(act,opts,cur){return '<div class="seg">'+opts.map(function(o){return '<button data-act="'+act+'" data-v="'+o[0]+'" aria-pressed="'+(cur===o[0])+'">'+o[1]+'</button>'}).join('')+'</div>'}
-function title(){return S.view==='home'?'The Rivera home':S.view==='settings'?'Family':TILES[S.view][0]}
+function title(){return S.view==='home'?'Our home':S.view==='settings'?'Family':TILES[S.view][0]}
 
 function render(){
   theme();
+  PEOPLE.forEach(function(p){if(S.names[p.id])p.name=S.names[p.id]});
   var keep=$('view').scrollTop;
   var nav=[['home','Home','🏠']].concat(Object.keys(TILES).filter(function(k){return k!=='family'}).map(function(k){return[k,TILES[k][0],TILES[k][1]]}),[['settings','Family','👪']]);
   $('nav').innerHTML=nav.map(function(n){return '<button data-act="view" data-v="'+n[0]+'" aria-current="'+(S.view===n[0])+'"><b>'+n[2]+'</b>'+n[1]+'</button>'}).join('');
@@ -201,7 +202,7 @@ function render(){
       (S.edit?'<button data-act="move" data-k="'+k+'" aria-label="Move earlier">←</button><button data-act="hide" data-k="'+k+'" aria-label="Remove panel">✕</button>':(k==='family'?'':'<button data-act="view" data-v="'+k+'" aria-label="Open '+TILES[k][0]+'">⤢</button>'))+
       '</div><div class="wb">'+RENDER[k](false)+'</div>'+(S.edit?'<div class="handle" aria-hidden="true"></div>':'')+'</section>'}).join('')+'</div>';
   } else if(S.view==='settings'){
-    $('view').innerHTML='<div class="full"><p class="mute">Each person starts with their initial. Add a photo to replace it.</p><div class="cols" style="margin-top:14px">'+PEOPLE.map(function(p){return '<div style="text-align:center">'+av(p.id,true)+'<h3>'+p.name+'</h3><label class="btn" style="display:inline-block;padding:9px 15px;margin-top:8px">Upload photo<input type="file" accept="image/*" data-p="'+p.id+'" id="ph-'+p.id+'" hidden></label>'+(S.photos[p.id]?'<br><button data-act="nophoto" data-p="'+p.id+'">Use initial</button>':'')+'</div>'}).join('')+'</div></div>';
+    $('view').innerHTML='<div class="full"><p class="mute">Change a name to see its initial update. Add a photo to replace the initial.</p><div class="cols" style="margin-top:14px">'+PEOPLE.map(function(p){return '<div style="text-align:center">'+av(p.id,true)+'<br><input data-name="'+p.id+'" id="nm-'+p.id+'" value="'+esc(p.name)+'" aria-label="Name" maxlength="20" style="width:100%;text-align:center;margin-top:8px"><br><label class="btn" style="display:inline-block;padding:9px 15px;margin-top:8px">Upload photo<input type="file" accept="image/*" data-p="'+p.id+'" id="ph-'+p.id+'" hidden></label>'+(S.photos[p.id]?'<br><button data-act="nophoto" data-p="'+p.id+'">Use initial</button>':'')+'</div>'}).join('')+'</div></div>';
   } else $('view').innerHTML='<div class="full">'+RENDER[S.view](true)+'</div>';
   $('view').scrollTop=keep;
   canvases();
@@ -265,7 +266,8 @@ document.addEventListener('submit',function(e){e.preventDefault();var list=e.tar
     else S[list].push({t:t,who:w.value,done:false})}
   save();render()});
 
-document.addEventListener('change',function(e){var p=e.target.getAttribute('data-p'),f=e.target.files&&e.target.files[0];if(!p||!f)return;
+document.addEventListener('change',function(e){var n=e.target.getAttribute('data-name');if(n){var v=e.target.value.trim();if(v){S.names[n]=v;save()}render();return}
+  var p=e.target.getAttribute('data-p'),f=e.target.files&&e.target.files[0];if(!p||!f)return;
   var img=new Image(),url=URL.createObjectURL(f);img.onload=function(){var c=document.createElement('canvas'),s=Math.min(img.width,img.height);c.width=c.height=128;c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,128,128);S.photos[p]=c.toDataURL('image/jpeg',.8);URL.revokeObjectURL(url);save();render()};img.src=url});
 
 var wasDark=dark();
